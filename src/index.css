@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B1A2B;
+  --color-navy-2: #102A43;
+  --color-navy-3: #16395C;
+  --color-paper: #F3EFE6;
+  --color-orange: #FF6A3D;
+  --color-orange-dim: #C9501E;
+  --color-cyan: #2DD4C8;
+  --color-ink: #DCE6EE;
+  --color-ink-dim: #93A6B8;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-navy);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-orange);
+  color: var(--color-navy);
+}
+
+/* Blueprint grid background */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(45, 212, 200, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 200, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.blueprint-grid-fine {
+  background-image:
+    linear-gradient(rgba(45, 212, 200, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 200, 0.045) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.text-display {
+  font-family: var(--font-display);
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+}
+
+.dash-rule {
+  background-image: linear-gradient(to right, var(--color-cyan) 50%, transparent 50%);
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+  height: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
